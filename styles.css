@@ -454,29 +454,3 @@ html,body{overflow-x:clip}
 /* the sidebar column must never swallow clicks meant for the content beside or behind it */
 .side{pointer-events:none}
 .side a,.side button{pointer-events:auto}
-
-/* ---------- v2: topic pages + calmer home ---------- */
-.prose details.more{margin-top:4px}
-.prose details.more>summary,.fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--fg);padding:6px 0}
-.prose details.more>summary::-webkit-details-marker,.fold>summary::-webkit-details-marker{display:none}
-.prose details.more>summary::after,.fold>summary::after{content:"+";font-weight:400;font-size:18px;line-height:1;color:var(--muted);transition:transform .2s}
-details[open]>summary::after{transform:rotate(45deg)}
-.prose details.more[open]>summary{margin-bottom:8px}
-.fold{margin-top:16px;border-top:1px solid var(--border)}
-.fold>summary{padding:14px 0;font-size:15px}
-.fold[open]>summary{padding-bottom:18px}
-.topic{max-width:720px;margin:0 auto;padding:40px 24px 140px}
-.topic>section{padding:48px 0;border-top:1px solid var(--border)}
-.topic>section:first-of-type{margin-top:8px}
-.page-head{padding-bottom:32px}
-.page-head .back{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:28px}
-.page-head .back:hover{color:var(--fg)}
-.page-head .back svg{width:16px;height:16px}
-.page-head h1{font-size:clamp(44px,8vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;margin:0}
-.page-head p{margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--muted);max-width:560px}
-.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.subnav a{font-size:14px;color:var(--fg-2);text-decoration:none;padding:6px 14px;border:1px solid var(--border);border-radius:999px;transition:background .2s}
-.subnav a:hover{background:var(--secondary)}
-.topic .sec-head h2.sec{font-size:28px}
-.topic section{scroll-margin-top:24px}
-@media (min-width:640px){.topic{padding-top:72px}}
