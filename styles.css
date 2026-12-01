@@ -247,7 +247,20 @@ ul{margin:0;padding:0;list-style:none}
   box-shadow:0 24px 60px -30px rgb(10 30 22 / .35);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .tool-shot:hover,.proj-shot:hover{transform:translateY(-4px);box-shadow:0 34px 70px -30px rgb(10 30 22 / .45)}
 .tool-shot img,.proj-shot img{width:100%}
-.tool-text .prose{max-width:46rem}
+/* title left, text right: no dead space beside paragraphs */
+.tool-text,.proj-head{display:grid;grid-template-columns:1fr;column-gap:clamp(24px,5vw,72px);align-items:start}
+.tool-text .points{grid-column:1/-1}
+@media (min-width:900px){
+  .tool-text,.proj-head{grid-template-columns:5fr 6fr}
+  .tool-text .tool-h,.proj-head h3{grid-column:1}
+  .tool-text .prose,.proj-head .prose{grid-column:2;grid-row:1 / span 2;max-width:none}
+  .proj-head .status{grid-column:1;grid-row:2}
+  .proj-head{grid-template-rows:auto 1fr}
+  .proj-head .status{margin:6px 0 0}
+  #abl-stats .tool-fold,.proj-foot{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(24px,5vw,72px)}
+  #abl-stats .tool-fold>*,.proj-foot>*{grid-column:2}
+  #abl-stats .tool-fold .btn,.proj-foot .btn{justify-self:start}
+}
 .tool-fold .more{margin-top:0}
 .tool-fold .btn{margin-top:20px}
 .tool-fold .more+.btn{margin-top:12px}
@@ -317,11 +330,11 @@ html:has(dialog[open]){overflow:hidden}
 
 /* ---------- projects ---------- */
 .projs{display:grid;gap:clamp(56px,8vw,104px)}
+.proj:first-child{border-top:0;padding-top:0}
 .proj{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
 .proj h3{font-size:clamp(1.875rem,3.4vw,2.75rem);letter-spacing:-.035em}
 .status{margin:8px 0 18px;font-family:var(--display);font-size:.9375rem;color:var(--accent);font-weight:600}
-.proj .prose{max-width:46rem}
-.proj-foot .prose{max-width:46rem}
+.proj-foot .prose{max-width:none}
 .tech{margin-top:18px;font-family:var(--display);font-size:.9375rem;color:var(--ink-2)}
 .proj-foot .btn{margin-top:20px}
 .proj-foot .more+.btn,.proj-foot .tech+.btn{margin-top:14px}
@@ -361,3 +374,4 @@ html:has(dialog[open]){overflow:hidden}
 .tool:first-of-type{border-top:0;padding-top:0}
 .prose a.btn{color:var(--btn-ink);text-decoration:none}
 .prose a.btn-chalk{color:var(--grass)}
+@media (min-width:900px){.split>h2{position:sticky;top:calc(var(--bar-h) + 28px);align-self:start}}
