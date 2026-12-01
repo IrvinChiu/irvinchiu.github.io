@@ -383,10 +383,5 @@ html:has(dialog[open]){overflow:hidden}
 .subrow{margin-top:clamp(56px,8vw,96px);padding-top:28px;border-top:1px solid var(--line);margin-bottom:28px;display:grid;gap:10px clamp(24px,5vw,72px);grid-template-columns:1fr;align-items:start}
 .subrow .subhead{margin:0;padding:0;border:0}
 .subrow .sub{margin:0;max-width:none}
-/* five featured videos: 3 on the first row, 2 wider on the second, no empty slot */
-@media (min-width:640px) and (max-width:999px){.vgrid.five>:last-child{grid-column:1 / -1}}
-@media (min-width:1000px){
-  .vgrid.five{grid-template-columns:repeat(6,1fr)}
-  .vgrid.five>*{grid-column:span 2}
-  .vgrid.five>:nth-child(n+4){grid-column:span 3}
-}
+/* featured videos: first one full width, the other four two by two */
+@media (min-width:640px){.vgrid.five>:first-child{grid-column:1 / -1}}
