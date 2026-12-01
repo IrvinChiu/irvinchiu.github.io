@@ -257,9 +257,6 @@ ul{margin:0;padding:0;list-style:none}
   .proj-head .status{grid-column:1;grid-row:2}
   .proj-head{grid-template-rows:auto 1fr}
   .proj-head .status{margin:6px 0 0}
-  #abl-stats .tool-fold,.proj-foot{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(24px,5vw,72px)}
-  #abl-stats .tool-fold>*,.proj-foot>*{grid-column:2}
-  #abl-stats .tool-fold .btn,.proj-foot .btn{justify-self:start}
 }
 .tool-fold .more{margin-top:0}
 .tool-fold .btn{margin-top:20px}
@@ -334,7 +331,8 @@ html:has(dialog[open]){overflow:hidden}
 .proj{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
 .proj h3{font-size:clamp(1.875rem,3.4vw,2.75rem);letter-spacing:-.035em}
 .status{margin:8px 0 18px;font-family:var(--display);font-size:.9375rem;color:var(--accent);font-weight:600}
-.proj-foot .prose{max-width:none}
+.proj-foot .prose,#abl-stats .tool-fold .prose{max-width:none}
+@media (min-width:1000px){.proj-foot .prose,#abl-stats .tool-fold .prose{columns:2;column-gap:56px}}
 .tech{margin-top:18px;font-family:var(--display);font-size:.9375rem;color:var(--ink-2)}
 .proj-foot .btn{margin-top:20px}
 .proj-foot .more+.btn,.proj-foot .tech+.btn{margin-top:14px}
