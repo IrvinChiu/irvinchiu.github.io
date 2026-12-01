@@ -303,6 +303,7 @@ html,body{overflow-x:clip}
 .shot{display:block;margin-top:20px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
 .shot img{display:block;width:100%;height:auto;transition:transform .6s}
 .shot:hover img{transform:scale(1.015)}
+.card .shot{margin:12px 0 0;border:0;border-radius:0;background:transparent}
 .has-aside .dock-fade{display:none}
 
 /* experience list */
