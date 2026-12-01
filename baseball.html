@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseball | Irvin Chiu</title>
+<meta name="description" content="Baseball writing, analytics and tools by Irvin Chiu for the Australian Baseball League.">
+<script>
+// apply the saved theme before first paint to avoid a flash
+(function(){
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="top" class="topic">
+  <header class="page-head">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Irvin Chiu</a>
+    <h1>Baseball</h1>
+    <p>Writing, statistics and tools for the Australian Baseball League, where I work as Digital Media Coordinator.</p>
+    <nav class="subnav" aria-label="On this page"><a href="#work">Selected work</a><a href="#database">ABL Stats</a><a href="#clips">Clip Tools</a><a href="#broadcast">On air</a><a href="#articles">All articles</a></nav>
+  </header>
+<section id="work">
+    <div class="sec-head bf">
+      <span class="kicker">Selected Work</span>
+      <h2 class="sec">Long-form baseball analysis</h2>
+      <p>Written for the Australian Baseball League, built for casual readers and dedicated followers of the sport alike.</p>
+    </div>
+    <div class="grid">
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Destiny vs Dynasty: The 2025-26 ABL Championship Preview</h3>
+          <div class="card-meta">22 Jan 2026</div>
+          <p class="card-desc">Season-defining preview of the ABL Championship Series, weighing a first title against a repeat dynasty through matchup analysis and advanced statistics.</p>
+          <div class="badges" style="margin-top:6px"><span class="badge sec">Championship preview</span></div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/destiny-vs-dynasty-the-2025-26-abl-championship-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Playoff Preview: Why the Melbourne Aces can win the Championship</h3>
+          <div class="card-meta">24 Jan 2024</div>
+          <p class="card-desc">The case for the Aces, built from matchup data. Picked up by the postseason broadcast two days later, which worked through the argument on air.</p>
+          <div class="badges" style="margin-top:6px"><span class="badge sec">Playoff preview</span></div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/aces-playoffs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">How time in Australia helped turn Shota Imanaga into a global baseball star</h3>
+          <div class="card-meta">12 Jan 2024</div>
+          <p class="card-desc">Published the same month Imanaga signed with the Chicago Cubs, tracing his Australian stint through to the majors. Research conducted in Japanese and English.</p>
+          <div class="badges" style="margin-top:6px"><span class="badge sec">Feature</span></div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/shota/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Where does rookie Queenslander Alex Skepton's incredible season rank?</h3>
+          <div class="card-meta">27 Dec 2023</div>
+          <p class="card-desc">Advanced-statistics treatment of a breakout rookie season, benchmarked against historical ABL performance.</p>
+          <div class="badges" style="margin-top:6px"><span class="badge sec">Analytics</span></div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/skepton-rising/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">How runs are generated at the midway point of ABL 2023-24</h3>
+          <div class="card-meta">19 Dec 2023</div>
+          <p class="card-desc">League-wide study of run production at the halfway mark, built on a custom statistics database assembled for the purpose.</p>
+          <div class="badges" style="margin-top:6px"><span class="badge sec">Analytics</span></div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/analysis-midway_report/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read article</a></div>
+      </article>
+    </div>
+  </section><section id="database">
+    <div class="sec-head bf">
+      <span class="kicker">Statistics Database</span>
+      <h2 class="sec">ABL Stats</h2>
+      <p>The tool behind the writing: a searchable Australian Baseball League database built on play-by-play and box score data.</p>
+    </div>
+    <div class="cook bf">
+      <p>I used to build and update my ABL database by hand in Excel, then dig through it manually to find interesting players
+        and the numbers behind them. It worked, but it was slow, and it only went as deep as the columns I had typed in.</p>
+      <p>So I rebuilt it. ABL Stats pulls play-by-play and box score data from the MLB Stats API and publishes it as a site,
+        which means every pitch result and plate appearance is queryable instead of just the season totals.
+        Leaders, records, matchups, individual plays and player comparisons are a few clicks away, with batting, pitching, team and season views,
+        a filter builder, and regular season and playoff splits.</p>
+      <p>The bigger change is custom advanced statistics. With 15 seasons of ABL play-by-play I can build run expectancy from the
+        league's own history, then derive stats like wOBA and WAR from it, rather than borrowing MLB weightings that don't always
+        translate to the ABL. Definitions, formulas and fitted weights are published on the site's Glossary tab.</p>
+      <p>All of it exists to do one thing: help me find stories worth writing.</p>
+      <a class="badge lg" href="https://abl-stats.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open ABL Stats</a>
+    </div>
+    <a class="shot bf" href="https://abl-stats.pages.dev/" target="_blank" rel="noopener" aria-label="Open ABL Stats">
+      <img src="images/abl-stats.webp" alt="ABL Stats batting table for 2025-26, sorted by WAR, with wRAA, base running, RE24 and park factor columns" width="1040" height="634">
+    </a>
+    <details class="fold"><summary>What it can do</summary>
+<div class="grid" style="margin-top:20px">
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Play-by-play granularity</h3>
+          <p class="card-desc">Every plate appearance from the MLB Stats API, searchable by play, game, matchup and player.</p>
+        </div>
+        <div class="card-foot"><span class="badge sec">Plays</span><span class="badge sec">Games</span><span class="badge sec">Finder</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Leaders, records and comparisons</h3>
+          <p class="card-desc">Sortable batting, pitching, team and season tables, with single-season performances and combined multi-season totals.</p>
+        </div>
+        <div class="card-foot"><span class="badge sec">Leaders</span><span class="badge sec">Seasons</span><span class="badge sec">Park-adjust</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">ABL-specific advanced stats</h3>
+          <p class="card-desc">Run expectancy built from ABL history, feeding custom wOBA and WAR instead of imported MLB weights.</p>
+        </div>
+        <div class="card-foot"><span class="badge sec">Run expectancy</span><span class="badge sec">wOBA</span><span class="badge sec">WAR</span></div>
+      </article>
+    </div>
+</details>
+  </section><section id="clips">
+    <div class="sec-head bf">
+      <span class="kicker">Live Coverage Tool</span>
+      <h2 class="sec">ABL Clip Tools</h2>
+      <p>A private tool that follows a game as I cover it and handles the bookkeeping, so I can watch the game instead of typing.</p>
+    </div>
+    <div class="cook bf">
+      <h3 class="card-title">The problem</h3>
+      <p>Covering a game live means every highlight needs a clip title in the standard format the social media team uses. Typing
+        those by hand meant tracking the inning, checking the box score to confirm the player, and confirming the outcome, all while
+        the game kept going. By the time I had cut the clip, I had often forgotten the caption idea I had when I saw the play.</p>
+      <h3 class="card-title">Live clips: highlight to socials in about a minute</h3>
+      <p>The tool polls the live game feed every 5 seconds and logs every plate appearance, stolen base, pickoff, wild pitch and balk,
+        with scorer corrections flagged. Each play gets a title like <code>RD8_G2_PER_BNE_B4_NicandroAybar_SoloHR</code>, and one click
+        copies it. A small window then asks for a social caption, so my idea is saved against that play before I lose it. Ticking
+        Instagram reel there also queues the clip for the Reels tab.</p>
+      <p>Each play carries context as badges: streaks of hits, homers and strikeouts, strikeout the side, go-ahead and walk-off plays,
+        multi-hit games and the cycle, season HR and SB totals, no-hitter and perfect game bids, and big win probability swings. Win
+        probability matches the ABL Game Centre.</p>
+      <h3 class="card-title">Recaps: context captured as it happens</h3>
+      <p>During the game I pin key plays to a recap list with a note on what happened and how I want it worded. At the final out the tool
+        writes a 420 to 480 word draft using the Anthropic API. The facts (top WPA plays, box score standouts, streaks, record, series
+        state) are computed in code, and the model only writes the prose, in the voice of my past recaps. Code checks enforce the word
+        count and house rules, and players behind errors, home runs allowed or losses are never named in a negative light.</p>
+      <p>I use AI as a guide, not a replacement. Every recap I finish and edit goes back into its style library, so drafts get closer to
+        my voice over time. I still write the final version myself.</p>
+      <h3 class="card-title">The 30-minute post-game window</h3>
+      <p>The expectation is to have the graphics posted and the recap live within 30 minutes of the final out. That number isn't
+        arbitrary: news outlets and teams in other countries rely on these recaps. When a game goes down to the wire or a comeback
+        happens, everything can change at the last minute, and the checklist is long:</p>
+      <ul class="cook-list">
+        <li>finding photos</li>
+        <li>building the score graphic</li>
+        <li>cutting the recap banner to exact dimensions</li>
+        <li>posting to social media, including vertical reels</li>
+        <li>creating the YouTube highlight</li>
+        <li>writing the recap</li>
+        <li>embedding the box score from the game ID tag</li>
+        <li>embedding the YouTube video</li>
+      </ul>
+      <p>Now I upload photos ahead of time, and when the game finishes the tool picks the right ones based on which team won. It fills
+        in my Photoshop template with the logos, score and date, and exports the 1080×1350 score graphic and the 1017×432 website
+        banner. Clips I saved during the game are joined into a highlight video, and widescreen clips become 9:16 reels over a blurred
+        background. A per-game checklist tracks what is left across pre-game, during game and post-game.</p>
+      <h3 class="card-title">Leaving no stone unturned</h3>
+      <p>I try to use every time-saving measure I can. The tool builds the YouTube title instantly, along with three spoiler-free
+        description options in the style of my earlier ones. It adds publishing helpers: a link to the game page, a copy-as-hyperlink
+        button, a URL slug from the headline, and the game ID tag for the box score embed. None of these takes long on its own, but
+        across multiple games they add up. They are also the details most prone to human error, and because the public sees all of
+        them, removing those errors is worth as much as the minutes saved.</p>
+      <h3 class="card-title">Why it's private</h3>
+      <p>It runs on my own computer because during a game it calls the API very frequently. A background watcher follows every game on
+        the schedule: every 5 seconds in play, slower during warm-ups and rain delays, and not at all once a game is final. It also
+        updates itself from GitHub on launch. ABL Stats is different: it only updates from the API once a day. So there is no public
+        link, but here is what it looks like.</p>
+    </div>
+    <details class="fold"><summary>See the eight tabs</summary>
+<div class="grid" style="margin-top:20px">
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Live clips and captions</h3>
+          <p class="card-desc">Every play titled in the social team's standard format, with streak, milestone and win probability badges. One click copies the title and a caption prompt saves my idea against the play.</p>
+        </div>
+        <a class="shot" href="images/clip-tools.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Live clips tab">
+          <img src="images/clip-tools.webp" alt="ABL Clip Tools live clips view with a caption window open over the play list, showing the copied clip title, a social caption box, emoji buttons and an Instagram reel tickbox" width="2000" height="1336">
+        </a>
+        <div class="card-foot"><span class="badge sec">Copy</span><span class="badge sec">Badges</span><span class="badge sec">WPA</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Social</h3>
+          <p class="card-desc">Captions I wrote while copying titles are saved per game, ready to edit, copy and tick off once posted.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-social.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Social tab">
+          <img src="images/clip-tools-social.webp" alt="The Social tab in ABL Clip Tools, listing a saved caption with its clip title, Copy caption and Copy title buttons and a Posted tickbox" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Captions</span><span class="badge sec">Copy title</span><span class="badge sec">Posted</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Graphics</h3>
+          <p class="card-desc">Photos picked by the winning team, then the PSD template filled in for the final score graphic and website banner, each with a drag, zoom and auto-crop box.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-graphics.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Graphics tab">
+          <img src="images/clip-tools-graphics.webp" alt="The Graphics tab in ABL Clip Tools, with score and date fields, an automatic winner and a drag-and-zoom crop box over a pitcher photo" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Score graphic</span><span class="badge sec">Banner</span><span class="badge sec">Auto-crop</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Highlight video</h3>
+          <p class="card-desc">Saved clips are found by game code, put in game order and joined into one highlight video, with no uploading.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-highlights.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Highlights tab">
+          <img src="images/clip-tools-highlights.webp" alt="The Highlights tab in ABL Clip Tools, listing 14 saved clips in game order with tickboxes and a Make the highlight video button" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Game order</span><span class="badge sec">Untick clips</span><span class="badge sec">No re-encode</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Reels</h3>
+          <p class="card-desc">Widescreen clips become 1080×1920 reels over a blurred copy of the video. Clips load automatically when saved, then I position, zoom and trim.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-reels.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Reels tab">
+          <img src="images/clip-tools-reels.webp" alt="The Reels tab in ABL Clip Tools, showing a widescreen home run clip framed in a 9:16 vertical preview with zoom and trim controls" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">9:16</span><span class="badge sec">Auto-load</span><span class="badge sec">Trim</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Checklist</h3>
+          <p class="card-desc">A per-game list across pre-game, during game and post-game that tracks photos, posts, reels and the recap, with draft title and URL slug buttons.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-checklist.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Checklist tab">
+          <img src="images/clip-tools-checklist.webp" alt="The Checklist tab in ABL Clip Tools, with Pre-game, During game and Post-game tasks, the current stage marked NOW, and a Reels section tracking made and posted reels" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Pre-game</span><span class="badge sec">During</span><span class="badge sec">Post-game</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">YouTube</h3>
+          <p class="card-desc">The title is built instantly, and three spoiler-free description options are written in the style of my earlier ones.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-youtube.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the YouTube tab">
+          <img src="images/clip-tools-youtube.webp" alt="The YouTube tab in ABL Clip Tools, showing a generated highlight title and a Generate description options button" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Title</span><span class="badge sec">Descriptions</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Recap</h3>
+          <p class="card-desc">Key plays go on a recap list with quick notes, and AI drafts in my own style from my past recaps, with facts computed in code.</p>
+        </div>
+        <a class="shot" href="images/clip-tools-recap.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Recap tab">
+          <img src="images/clip-tools-recap.webp" alt="The Recap tab in ABL Clip Tools, with recap picks, a notes box, Write recap, Rewrite and Copy URL slug buttons and a style library" width="2000" height="1336" loading="lazy">
+        </a>
+        <div class="card-foot"><span class="badge sec">Recap list</span><span class="badge sec">Style library</span><span class="badge sec">Auto-write at final out</span></div>
+      </article>
+    </div>
+</details>
+  </section><section id="broadcast">
+    <div class="sec-head bf">
+      <span class="kicker">Broadcast Pickup</span>
+      <h2 class="sec">Analysis, on air</h2>
+      <p>Each clip is an ABL broadcast discussing analysis from an article published days earlier. The work was written so a general audience could pick it up and use it, and they did.</p>
+    </div>
+    <div class="grid">
+      <article class="card bf">
+        <div class="frame lite" data-yt="dZNqUHdM6MI" role="button" tabindex="0" aria-label="Play video: 2023-24 ABL Postseason, Melbourne Aces"><img src="https://i.ytimg.com/vi/dZNqUHdM6MI/maxresdefault.jpg" alt="" onerror="this.src='https://i.ytimg.com/vi/dZNqUHdM6MI/hqdefault.jpg'"><span class="play" aria-hidden="true"></span></div>
+        <div class="card-body">
+          <h3 class="card-title">Postseason broadcast works through the Aces title case</h3>
+          <div class="card-meta">Published 24 Jan 2024 · Broadcast 26 Jan 2024</div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/aces-playoffs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Source article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="frame lite" data-yt="kxnNLNj38P4" role="button" tabindex="0" aria-label="Play video: 2026 ABLCS Game 1"><img src="https://i.ytimg.com/vi/kxnNLNj38P4/maxresdefault.jpg" alt="" onerror="this.src='https://i.ytimg.com/vi/kxnNLNj38P4/hqdefault.jpg'"><span class="play" aria-hidden="true"></span></div>
+        <div class="card-body">
+          <h3 class="card-title">Championship Series Game 1 picks up the series preview</h3>
+          <div class="card-meta">Published 22 Jan 2026 · Broadcast 23 Jan 2026</div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/destiny-vs-dynasty-the-2025-26-abl-championship-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Source article</a></div>
+      </article>
+      <article class="card bf">
+        <div class="frame lite" data-yt="kN0kLaB4joc" role="button" tabindex="0" aria-label="Play video: 2023-24 ABL Season, Alex Skepton"><img src="https://i.ytimg.com/vi/kN0kLaB4joc/maxresdefault.jpg" alt="" onerror="this.src='https://i.ytimg.com/vi/kN0kLaB4joc/hqdefault.jpg'"><span class="play" aria-hidden="true"></span></div>
+        <div class="card-body">
+          <h3 class="card-title">Commentary picks up the Skepton rookie-season analysis</h3>
+          <div class="card-meta">Published 27 Dec 2023 · Broadcast 30 Dec 2023</div>
+        </div>
+        <div class="card-foot"><a class="badge" href="https://theabl.com.au/news/skepton-rising/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Source article</a></div>
+      </article>
+    </div>
+  </section><section id="articles">
+    <div class="sec-head bf">
+      <span class="kicker">Articles</span>
+      <h2 class="sec">17 bylined articles</h2>
+      <p>Published on theABL.com.au across two Australian Baseball League seasons.</p>
+    </div>
+
+    <div class="season">
+      <h3 class="bf">2025-26 season</h3>
+      <div class="sub bf">Weekly <em>Fire Form</em> column tracking in-form players, plus the championship preview.</div>
+      <ul class="timeline">
+        <li class="bf"><span class="dot">JAN<br>22</span><time>22 Jan 2026</time><a href="https://theabl.com.au/news/destiny-vs-dynasty-the-2025-26-abl-championship-preview/">Destiny vs Dynasty: The 2025-26 ABL Championship Preview</a></li>
+        <li class="bf"><span class="dot">JAN<br>15</span><time>15 Jan 2026</time><a href="https://theabl.com.au/news/whose-hot-going-into-round-10/">Who's hot going into Round 10?</a></li>
+        <li class="bf"><span class="dot">JAN<br>7</span><time>7 Jan 2026</time><a href="https://theabl.com.au/news/fire-form-who-is-hot-heading-into-round-9/">Fire Form: Who is hot heading into Round 9</a></li>
+        <li class="bf"><span class="dot">DEC<br>31</span><time>31 Dec 2025</time><a href="https://theabl.com.au/news/fire-form8/">Fire Form: One key player from each ABL team important to Round 8 success</a></li>
+        <li class="bf"><span class="dot">DEC<br>23</span><time>23 Dec 2025</time><a href="https://theabl.com.au/news/fireform7/">Fire Form Round 7: Four key players to watch this week</a></li>
+        <li class="bf"><span class="dot">DEC<br>18</span><time>18 Dec 2025</time><a href="https://theabl.com.au/news/fire-form/?network=14">Fire Form: The most important player on each ABL team at the half-way point</a></li>
+        <li class="bf"><span class="dot">DEC<br>10</span><time>10 Dec 2025</time><a href="https://theabl.com.au/news/fire-form-5/">Fire Form Round 5: A quick ABL catch up and who is hot entering Round 5</a></li>
+        <li class="bf"><span class="dot">DEC<br>3</span><time>3 Dec 2025</time><a href="https://theabl.com.au/news/fireform3/">Fire Form Round 4: A quick ABL catch up and who is hot entering Round 4</a></li>
+        <li class="bf"><span class="dot">NOV<br>26</span><time>26 Nov 2025</time><a href="https://theabl.com.au/news/fireform-round3/">Fire Form: One ABL player on each team on fire ahead of Round 3</a></li>
+      </ul>
+    </div>
+
+    <details class="fold"><summary>2023-24 season: 8 articles</summary>
+<div class="season">
+      <h3 class="bf">2023-24 season</h3>
+      <div class="sub bf">Debut season: advanced-statistics analysis, previews, and power rankings.</div>
+      <ul class="timeline">
+        <li class="bf"><span class="dot">JAN<br>31</span><time>31 Jan 2024</time><a href="https://theabl.com.au/news/heat-ablcs/">ABLCS Preview &amp; Analysis: How a balanced Heat batting attack could win them the Claxton Shield</a></li>
+        <li class="bf"><span class="dot">JAN<br>24</span><time>24 Jan 2024</time><a href="https://theabl.com.au/news/aces-playoffs/">Playoff Preview: Why the Melbourne Aces can win the Championship</a></li>
+        <li class="bf"><span class="dot">JAN<br>12</span><time>12 Jan 2024</time><a href="https://theabl.com.au/news/shota/">How time in Australia played a role in turning Japanese pitcher Shota Imanaga into a global baseball star</a></li>
+        <li class="bf"><span class="dot">JAN<br>10</span><time>10 Jan 2024</time><a href="https://theabl.com.au/news/round-9-preview-2/">Round 9 Preview &amp; Notes: Who is winning the Helms Award as the ABL's MVP?</a></li>
+        <li class="bf"><span class="dot">DEC<br>27</span><time>27 Dec 2023</time><a href="https://theabl.com.au/news/skepton-rising/">Analysis: Where does rookie Queenslander Alex Skepton's incredible baseball season rank?</a></li>
+        <li class="bf"><span class="dot">DEC<br>19</span><time>19 Dec 2023</time><a href="https://theabl.com.au/news/analysis-midway_report/">Analysis: A look at how runs are generated at the midway point of ABL 2023-24</a></li>
+        <li class="bf"><span class="dot">NOV<br>20</span><time>20 Nov 2023</time><a href="https://theabl.com.au/news/10-things-rd1/">Ya Gotta Know: 10 Things from Round 1 of the ABL's 2023-24 season</a></li>
+        <li class="bf"><span class="dot">NOV<br>9</span><time>9 Nov 2023</time><a href="https://theabl.com.au/news/top-5-aussies/">POWER RANKINGS: The top five Australian players in the ABL for the 2023-24 season</a></li>
+      </ul>
+    </div>
+</details>
+  </section></main>
+
+<div class="dock-fade" aria-hidden="true"></div>
+<div class="dock-wrap">
+  <nav class="dock" aria-label="Site">
+    <a href="index.html" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a class="nl on" href="baseball.html" data-tip="Baseball" aria-label="Baseball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+    <a class="nl" href="def.html" data-tip="Boxing" aria-label="Boxing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg></a>
+    <a class="nl" href="cooking.html" data-tip="Cooking" aria-label="Cooking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg></a>
+    <a class="nl" href="building.html" data-tip="Building" aria-label="Building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="mailto:irvinchiu.yf@gmail.com" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+    <a href="https://www.linkedin.com/in/irvinchiu/" data-tip="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a href="https://www.instagram.com/chiu.able/" data-tip="Instagram" aria-label="Instagram (cooking)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="theme" type="button" data-tip="Theme" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
