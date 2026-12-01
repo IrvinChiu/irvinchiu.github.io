@@ -252,20 +252,20 @@
         those by hand meant tracking the inning, checking the box score to confirm the player, and confirming the outcome, all while
         the game kept going. By the time I had cut the clip, I had often forgotten the caption idea I had when I saw the play.</p>
       <h3 class="card-title">Live clips: highlight to socials in about a minute</h3>
-      <p>ABL Clip Tools follows the live game through the API and logs each outcome as it happens. It builds the title for me, and one
-        click copies it, ready to paste into our clip cutting tool. I no longer need to keep track of the inning or search the box score
-        to double-check a player. When I copy a title, a small window asks for a social caption, so my idea is saved against that play
-        before I lose it. Captions are kept per game in a Social tab, where I can copy them and tick them off once they are posted. A
-        highlight can now go from the field to social media within a minute of it happening.</p>
-      <p>Each play also comes with context: strikeouts in a row, hits in a row and home runs in a row, plus a flag when a player reaches a career
-        or season milestone. Win probability added and leverage show which plays mattered most. A pre-game scan does the same job before
-        first pitch. It checks every rostered player on both teams for streaks, slumps, hot and cold form and milestones, and adds team
-        records, head-to-head and probable starters.</p>
+      <p>The tool polls the live game feed every 5 seconds and logs every plate appearance, stolen base, pickoff, wild pitch and balk,
+        with scorer corrections flagged. Each play gets a title like <code>RD8_G2_PER_BNE_B4_NicandroAybar_SoloHR</code>, and one click
+        copies it. A small window then asks for a social caption, so my idea is saved against that play before I lose it. Ticking
+        Instagram reel there also queues the clip for the Reels tab.</p>
+      <p>Each play carries context as badges: streaks of hits, homers and strikeouts, strikeout the side, go-ahead and walk-off plays,
+        multi-hit games and the cycle, season HR and SB totals, no-hitter and perfect game bids, and big win probability swings. Win
+        probability matches the ABL Game Centre.</p>
       <h3 class="card-title">Recaps: context captured as it happens</h3>
-      <p>During the game I add key plays to a recap list with a note on what happened, why it mattered and how I want it worded. By the
-        final out the context is already collected, so I don't have to rely on memory hours later.</p>
-      <p>I use AI as a guide, not a replacement. It learns from my own previous recaps, and every recap I finish and edit goes back into
-        its style library, so its drafts get closer to my voice over time. I still write the final version myself.</p>
+      <p>During the game I pin key plays to a recap list with a note on what happened and how I want it worded. At the final out the tool
+        writes a 420 to 480 word draft using the Anthropic API. The facts (top WPA plays, box score standouts, streaks, record, series
+        state) are computed in code, and the model only writes the prose, in the voice of my past recaps. Code checks enforce the word
+        count and house rules, and players behind errors, home runs allowed or losses are never named in a negative light.</p>
+      <p>I use AI as a guide, not a replacement. Every recap I finish and edit goes back into its style library, so drafts get closer to
+        my voice over time. I still write the final version myself.</p>
       <h3 class="card-title">The 30-minute post-game window</h3>
       <p>The expectation is to have the graphics posted and the recap live within 30 minutes of the final out. That number isn't
         arbitrary: news outlets and teams in other countries rely on these recaps. When a game goes down to the wire or a comeback
@@ -274,61 +274,86 @@
         <li>finding photos</li>
         <li>building the score graphic</li>
         <li>cutting the recap banner to exact dimensions</li>
-        <li>posting to social media</li>
+        <li>posting to social media, including vertical reels</li>
         <li>creating the YouTube highlight</li>
         <li>writing the recap</li>
         <li>embedding the box score from the game ID tag</li>
         <li>embedding the YouTube video</li>
       </ul>
-      <p>Now I upload photos ahead of time, and when the game finishes the system picks the right ones based on which team won, for
-        both the graphic and the banner. It also edits the PSD template itself, filling in the team logos, the score and the day and
-        date. A final-score graphic and banner that once took a scramble now takes a click, and I can spend that time on the recap.</p>
+      <p>Now I upload photos ahead of time, and when the game finishes the tool picks the right ones based on which team won. It fills
+        in my Photoshop template with the logos, score and date, and exports the 1080×1350 score graphic and the 1017×432 website
+        banner. Clips I saved during the game are joined into a highlight video, and widescreen clips become 9:16 reels over a blurred
+        background. A per-game checklist tracks what is left across pre-game, during game and post-game.</p>
       <h3 class="card-title">Leaving no stone unturned</h3>
-      <p>I try to use every time-saving measure I can. The tool also builds the YouTube title instantly, along with three spoiler-free
-        description options. It adds publishing helpers: a link to the game page, a copy-as-hyperlink button, a URL slug from the
-        headline, and the game ID tag for the box score embed. None of these takes long on its own, but across multiple games they add
-        up. They are also the details most prone to human error, and because the public sees all of them, removing those errors is
-        worth as much as the minutes saved.</p>
+      <p>I try to use every time-saving measure I can. The tool builds the YouTube title instantly, along with three spoiler-free
+        description options in the style of my earlier ones. It adds publishing helpers: a link to the game page, a copy-as-hyperlink
+        button, a URL slug from the headline, and the game ID tag for the box score embed. None of these takes long on its own, but
+        across multiple games they add up. They are also the details most prone to human error, and because the public sees all of
+        them, removing those errors is worth as much as the minutes saved.</p>
       <h3 class="card-title">Why it's private</h3>
-      <p>It runs on my own computer because during a game it calls the API very frequently. The polling adapts to the game: every 5
-        seconds in play, slower during warm-ups and rain delays, and not at all once a game is final. ABL Stats is different: it only
-        updates from the API once a day. So there is no public link, but here is what it looks like.</p>
+      <p>It runs on my own computer because during a game it calls the API very frequently. A background watcher follows every game on
+        the schedule: every 5 seconds in play, slower during warm-ups and rain delays, and not at all once a game is final. It also
+        updates itself from GitHub on launch. ABL Stats is different: it only updates from the API once a day. So there is no public
+        link, but here is what it looks like.</p>
     </div>
     <a class="shot bf" href="images/clip-tools.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the live clips view">
-      <img src="images/clip-tools.webp" alt="ABL Clip Tools live clips view for a game, listing each play with a standardised clip title, description, win probability added, score and Copy and Recap buttons" width="1320" height="1065">
+      <img src="images/clip-tools.webp" alt="ABL Clip Tools live clips view with a caption window open over the play list, showing the copied clip title, a social caption box, emoji buttons and an Instagram reel tickbox" width="2000" height="1336">
     </a>
     <div class="grid" style="margin-top:20px">
       <article class="card bf">
         <div class="card-body">
-          <h3 class="card-title">Clip titles and captions</h3>
-          <p class="card-desc">Round, game, inning, player and outcome in the social team's standard format. One click copies it, and a caption prompt saves my idea against the play.</p>
+          <h3 class="card-title">Live clips and captions</h3>
+          <p class="card-desc">Every play titled in the social team's standard format, with streak, milestone and win probability badges. One click copies the title and a caption prompt saves my idea against the play.</p>
         </div>
-        <div class="card-foot"><span class="badge sec">Copy</span><span class="badge sec">Copy all shown</span><span class="badge sec">Social tab</span></div>
+        <div class="card-foot"><span class="badge sec">Copy</span><span class="badge sec">Badges</span><span class="badge sec">WPA</span><span class="badge sec">Social tab</span></div>
       </article>
       <article class="card bf">
         <div class="card-body">
-          <h3 class="card-title">Context and milestones</h3>
-          <p class="card-desc">Streaks, slumps and milestones flagged on the play itself, plus a pre-game scan of every rostered player on both teams.</p>
+          <h3 class="card-title">Recap</h3>
+          <p class="card-desc">Key plays go on a recap list with quick notes, and AI drafts in my own style from my past recaps, with facts computed in code.</p>
         </div>
-        <div class="card-foot"><span class="badge sec">Streaks</span><span class="badge sec">Milestones</span><span class="badge sec">WPA</span><span class="badge sec">Pre-game scan</span></div>
+        <div class="card-foot"><span class="badge sec">Recap list</span><span class="badge sec">Style library</span><span class="badge sec">Auto-write at final out</span></div>
       </article>
       <article class="card bf">
         <div class="card-body">
-          <h3 class="card-title">Key plays for the recap</h3>
-          <p class="card-desc">Key plays go on a recap list with a note on what happened and why it mattered, and AI drafts in my own style from my past recaps.</p>
+          <h3 class="card-title">Graphics</h3>
+          <p class="card-desc">Photos picked by the winning team, then the PSD template filled in for the final score graphic and website banner, each with a drag, zoom and auto-crop box.</p>
         </div>
-        <div class="card-foot"><span class="badge sec">Recap list</span><span class="badge sec">Quick notes</span><span class="badge sec">Style library</span></div>
+        <div class="card-foot"><span class="badge sec">Score graphic</span><span class="badge sec">Banner</span><span class="badge sec">Auto-crop</span></div>
       </article>
       <article class="card bf">
         <div class="card-body">
-          <h3 class="card-title">Post-game graphics and publishing</h3>
-          <p class="card-desc">Photos picked by the winning team, the PSD template filled in, plus YouTube titles, descriptions, slugs and box score tags.</p>
+          <h3 class="card-title">Highlights and YouTube</h3>
+          <p class="card-desc">Saved clips are found by game code, put in game order and joined into one highlight video, with a title and spoiler-free descriptions to match.</p>
         </div>
-        <div class="card-foot"><span class="badge sec">Score graphic</span><span class="badge sec">Banner</span><span class="badge sec">YouTube</span><span class="badge sec">Game ID tag</span></div>
+        <div class="card-foot"><span class="badge sec">Highlight video</span><span class="badge sec">Title</span><span class="badge sec">Descriptions</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Reels</h3>
+          <p class="card-desc">Widescreen clips become 1080×1920 reels over a blurred copy of the video. Clips load automatically when saved, then I position, zoom and trim.</p>
+        </div>
+        <div class="card-foot"><span class="badge sec">9:16</span><span class="badge sec">Auto-load</span><span class="badge sec">Trim</span></div>
+      </article>
+      <article class="card bf">
+        <div class="card-body">
+          <h3 class="card-title">Checklist</h3>
+          <p class="card-desc">A per-game list across pre-game, during game and post-game that tracks photos, posts, reels and the recap, with draft title and URL slug buttons.</p>
+        </div>
+        <div class="card-foot"><span class="badge sec">Pre-game</span><span class="badge sec">During</span><span class="badge sec">Post-game</span></div>
       </article>
     </div>
-    <a class="shot bf" href="images/clip-tools-recap.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of adding a play to the recap">
-      <img src="images/clip-tools-recap.webp" alt="Adding a play to the recap in ABL Clip Tools: a dialog with the play details and a box for a quick note on what happened" width="960" height="460">
+    <a class="shot bf" href="images/clip-tools-social.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Social tab">
+      <img src="images/clip-tools-social.webp" alt="The Social tab in ABL Clip Tools, listing a saved caption with its clip title, Copy caption and Copy title buttons and a Posted tickbox" width="2000" height="1336" loading="lazy">
+    </a>
+    <a class="shot bf" href="images/clip-tools-graphics.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Graphics tab">
+      <img src="images/clip-tools-graphics.webp" alt="The Graphics tab in ABL Clip Tools, with score and date fields, an automatic winner and a drag-and-zoom crop box over a pitcher photo" width="2000" height="1336" loading="lazy">
+    </a>
+    <a class="shot bf" href="images/clip-tools-highlights.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Highlights tab">
+      <img src="images/clip-tools-highlights.webp" alt="The Highlights tab in ABL Clip Tools, listing 14 saved clips in game order with tickboxes and a Make the highlight video button" width="2000" height="1336" loading="lazy">
+    </a>
+    <a class="shot bf" href="images/clip-tools-reels.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of the Reels tab">
+      <img src="images/clip-tools-reels.webp" alt="The Reels tab in ABL Clip Tools, showing a widescreen home run clip framed in a 9:16 vertical preview with zoom and trim controls" width="2000" height="1336" loading="lazy">
     </a>
   </section>
 
