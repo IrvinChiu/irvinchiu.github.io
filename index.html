@@ -272,6 +272,32 @@
 </div>
         </div>
       </article>
+      <article class="tool" id="irvinos">
+        <div class="tool-text">
+          <h2 class="tool-h">IrvinOS</h2>
+          <p class="status"><span class="chip">In daily use</span></p>
+          <div class="prose">
+            <p>My personal operating system: one place for my tasks, notes, ideas and the projects I keep starting, with a chatbot built in that knows all of it.</p>
+          </div>
+        </div>
+        <div class="viewer" data-viewer>
+          <div class="tabs" role="tablist" aria-label="IrvinOS screens"><button class="tab" role="tab" type="button" id="os-tab-0" aria-selected="true" aria-controls="os-panel" tabindex="0">Home</button><button class="tab" role="tab" type="button" id="os-tab-1" aria-selected="false" aria-controls="os-panel" tabindex="-1">Tasks</button><button class="tab" role="tab" type="button" id="os-tab-2" aria-selected="false" aria-controls="os-panel" tabindex="-1">Task detail</button><button class="tab" role="tab" type="button" id="os-tab-3" aria-selected="false" aria-controls="os-panel" tabindex="-1">Chatbot</button><button class="tab" role="tab" type="button" id="os-tab-4" aria-selected="false" aria-controls="os-panel" tabindex="-1">Ideas</button><button class="tab" role="tab" type="button" id="os-tab-5" aria-selected="false" aria-controls="os-panel" tabindex="-1">Notes</button></div>
+          <div class="stage" id="os-panel" role="tabpanel" aria-live="polite"><img class="shot on" src="images/irvinos.webp" alt="IrvinOS home screen for Tuesday 8 December, showing due and overdue counts, a capture box with Task, Note, Idea, For Family, CV win, Learn and Ask Chatbot buttons, a Top 3 for today and a morning brief" width="2000" height="1250" decoding="async"><img class="shot" data-src="images/irvinos-tasks.webp" alt="IrvinOS task board with Backlog, To do, Doing, Waiting and Done columns, colour-coded lines in the sidebar and a task waiting on Choose hosting plan" width="2000" height="1250" decoding="async"><img class="shot" data-src="images/irvinos-task.webp" alt="IrvinOS task detail for Export screenshots for the gallery, with line, due date, priority, status, waits on, parent task, time, alerts, location, travel and calendar settings" width="2000" height="1250" decoding="async"><img class="shot" data-src="images/irvinos-chatbot.webp" alt="IrvinOS chatbot answering what's left on the portfolio launch with three open sub-tasks, then moving a task to today with a 4pm reminder" width="2000" height="1250" decoding="async"><img class="shot" data-src="images/irvinos-ideas.webp" alt="IrvinOS ideas board with six tagged idea cards, each with Think it through, Make a task and Start project buttons" width="2000" height="1250" decoding="async"><img class="shot" data-src="images/irvinos-notes.webp" alt="IrvinOS notes view showing an Obsidian folder tree and a Portfolio Website project note with a goal, next action and checklist" width="2000" height="1250" decoding="async"></div>
+          <div class="caps"><div class="cap on"><h4>Home</h4><p>What's due, a Top 3, a morning brief and one capture box that works out whether I've typed a task, note, idea or question.</p><ul class="chips"><li>Top 3</li><li>Morning brief</li><li>Quick capture</li></ul></div><div class="cap"><h4>Tasks</h4><p>A board from Backlog to Done, plus Today, Upcoming and Someday views, grouped into lines like Client Work. A parent task tracks its sub-tasks and ticks itself off when the last one is done.</p><ul class="chips"><li>Board</li><li>Lines</li><li>Sub-tasks</li></ul></div><div class="cap"><h4>Task detail</h4><p>A blocked task waits in Backlog and moves to To do on its own when its blocker is done. Timed tasks go to Google Calendar with phone alerts. If a task has a location, it tells me when to leave.</p><ul class="chips"><li>Waits on</li><li>Google Calendar</li><li>Travel time</li></ul></div><div class="cap"><h4>Chatbot</h4><p>Reads everything and can add or change tasks. “What's left on the portfolio launch?” gets an answer, not search results.</p><ul class="chips"><li>Notes</li><li>Tasks</li><li>Ideas</li></ul></div><div class="cap"><h4>Ideas</h4><p>Tagged ideas that become a task or a project note in one tap.</p><ul class="chips"><li>Tags</li><li>Make a task</li><li>Start project</li></ul></div><div class="cap"><h4>Notes</h4><p>My Obsidian notes, readable and editable from any device. A menu bar Mac app keeps phone and Mac in sync, even with the window closed.</p><ul class="chips"><li>Obsidian</li><li>Any device</li><li>Mac menu bar</li></ul></div></div>
+        </div>
+        <div class="tool-fold">
+          <div class="more ">
+  <button class="toggle" type="button" aria-expanded="false" data-closed="Read more" data-open="Show less"><span>Read more</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="fold" inert><div class="fold-in"><div class="prose">
+      <p>I had tasks in one app, notes in another and ideas in my head or on scraps of paper. Each tool was fine on its own, but none of them talked to each other, so I was the glue. I wanted one system that already knew what I was working on, so I could spend less time organising and more time doing.</p>
+      <p>IrvinOS sits on top of my Obsidian notes, which stay as plain Markdown files I own. It's built around three goals: cut out repetitive admin, keep my CV current by logging wins as they happen, and act as a second brain so what I learn doesn't disappear.</p>
+      <p>It's private and built for one user, so there's no sign-up. It's the first thing I open every morning.</p>
+      </div></div></div>
+</div>
+          <ul class="chips"><li>HTML</li><li>JavaScript</li><li>Obsidian</li><li>Google Calendar</li><li>Claude</li></ul>
+          <p class="sample-note">Screenshots use made-up sample data.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -644,7 +670,7 @@
     });
   });
 
-  // Clip Tools screenshot viewer
+  // screenshot viewers (Clip Tools, IrvinOS)
   $$('[data-viewer]').forEach(function(v){
     var tabs = $$('.tab', v), imgs = $$('.shot', v), caps = $$('.cap', v), panel = $('.stage', v);
     function load(i){ var im = imgs[i]; if (!im.getAttribute('src')) im.setAttribute('src', im.getAttribute('data-src')); }
