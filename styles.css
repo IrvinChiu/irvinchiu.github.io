@@ -254,13 +254,16 @@ ul{margin:0;padding:0;list-style:none}
   .tool-text,.proj-head{grid-template-columns:5fr 6fr}
   .tool-text .tool-h,.proj-head h3{grid-column:1}
   .tool-text .prose,.proj-head .prose{grid-column:2;grid-row:1 / span 2;max-width:none}
-  .proj-head .status{grid-column:1;grid-row:2}
-  .proj-head{grid-template-rows:auto 1fr}
-  .proj-head .status{margin:6px 0 0}
+  .proj-head .status,.tool-text .status{grid-column:1;grid-row:2}
+  .proj-head,.tool-text:has(.status){grid-template-rows:auto 1fr}
+  .proj-head .status,.tool-text .status{margin:6px 0 0}
 }
 .tool-fold .more{margin-top:0}
 .tool-fold .btn{margin-top:20px}
 .tool-fold .more+.btn{margin-top:12px}
+#irvinos .stage{aspect-ratio:16/10}
+.tool-fold .chips{margin-top:18px}
+.sample-note{margin-top:14px;font-family:var(--display);font-size:.875rem;color:var(--ink-2)}
 @media (min-width:1000px){.prose.long{columns:2;column-gap:56px}.prose.long h4{break-after:avoid}.prose.long p{break-inside:avoid-column}}
 
 /* clip tools viewer */
