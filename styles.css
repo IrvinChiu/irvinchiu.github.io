@@ -49,7 +49,12 @@ ul{margin:0;padding:0;list-style:none}
   transition:background-color .35s,color .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
 .bar[data-over="hero"]{color:var(--chalk)}
 .bar[data-over="page"]{color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);
-  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line)}
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+/* soft edge where content slides under the bar, in place of a hard 1px line */
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),transparent)}
+.bar[data-over="page"]::after{opacity:1}
+.bar.menu-open::after{opacity:0}
 .bar-in{height:100%;display:flex;align-items:center;gap:24px}
 .brand{font-weight:700;font-size:1.0625rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 .nav{display:flex;gap:2px}
@@ -60,7 +65,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav a.on{opacity:1}
 .nav a.on::after{transform:scaleX(1)}
 .bar-tools{display:flex;gap:4px}
-.icon-btn{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background-color .2s}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background-color .2s,transform .25s var(--ease)}
 .icon-btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn.ring{border:1px solid var(--line);color:var(--ink)}
@@ -153,7 +158,7 @@ ul{margin:0;padding:0;list-style:none}
   font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:-.01em}
 .toggle .chev{width:18px;height:18px;transition:transform .4s var(--ease)}
 .toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.toggle{padding:8px 12px;margin-left:-12px;border-radius:999px;transition:background-color .2s}
+.toggle{padding:8px 12px;margin-left:-12px;border-radius:999px;transition:background-color .2s,transform .25s var(--ease)}
 .toggle:focus-visible{outline:none;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .toggle:hover span{text-decoration:underline;text-underline-offset:4px}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
@@ -271,7 +276,7 @@ ul{margin:0;padding:0;list-style:none}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px;margin:0 -2px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;
-  font-family:var(--display);font-weight:500;font-size:.9375rem;transition:background-color .25s,color .25s,border-color .25s}
+  font-family:var(--display);font-weight:500;font-size:.9375rem;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
 .tab:hover{border-color:var(--ink-2);color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .stage{cursor:zoom-in;position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
@@ -292,10 +297,10 @@ ul{margin:0;padding:0;list-style:none}
 .rail::-webkit-scrollbar{display:none}
 .rail li{flex:none;width:clamp(210px,24vw,290px);scroll-snap-align:start}
 .tile{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
-.tile-img{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.tile-img{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .25s var(--ease)}
 .tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .tile:hover .tile-img img{transform:scale(1.05)}
-.count{position:absolute;top:10px;right:10px;padding:3px 10px;border-radius:999px;background:rgb(0 0 0 / .55);color:#fff;font-family:var(--display);font-size:.8125rem;
+.count{position:absolute;top:10px;right:10px;padding:3px 10px;border-radius:999px;background:rgb(0 0 0 / .55);color:#fff;font-family:var(--display);font-size:.8125rem;font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tile-title{display:block;margin-top:12px;font-family:var(--display);font-weight:600;font-size:1.0625rem;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
 .tile:hover .tile-title{color:var(--accent)}
@@ -316,8 +321,13 @@ html:has(dialog[open]){overflow:hidden}
 @media (min-width:860px){.ig-media{height:100%}}
 .ig-strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ig-strip::-webkit-scrollbar{display:none}
-.ig-strip img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
-.ig-count{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgb(0 0 0 / .55);color:#fff;font-family:var(--display);font-size:.8125rem}
+.ig-strip img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;-webkit-user-drag:none;user-select:none}
+/* vertical drags on the photo go to the swipe-to-close gesture; sideways still scrolls the photos */
+.ig-media{touch-action:pan-x}
+.ig.js-anim,.ig.js-anim::backdrop{animation:none}
+.ig::backdrop{opacity:var(--p,1)}
+.ig-count{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgb(0 0 0 / .55);color:#fff;font-family:var(--display);font-size:.8125rem;
+  font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .ig-count:empty{display:none}
 .ig-side{display:flex;flex-direction:column;min-height:0;padding:clamp(20px,3vw,32px);gap:14px}
 .ig-side h3{font-size:clamp(1.375rem,2.4vw,1.875rem);letter-spacing:-.03em;padding-right:44px}
@@ -326,7 +336,9 @@ html:has(dialog[open]){overflow:hidden}
 .ig-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 .ig-step{display:flex;gap:6px}
 .ig-close{position:absolute;top:12px;right:12px;z-index:2;background:var(--bg)}
-@media (max-width:859px){.ig-close{background:rgb(0 0 0 / .55);color:#fff;border-color:transparent}.ig-side{overflow-y:auto}}
+@media (max-width:859px){.ig-close{background:rgb(0 0 0 / .55);color:#fff;border-color:transparent}
+  /* stack photo over text and let only the caption scroll, so the photo and footer always stay on screen */
+  .ig-in{display:flex;flex-direction:column}.ig-media{flex:none}.ig-side{flex:1 1 auto;min-height:0}}
 
 /* ---------- projects ---------- */
 .projs{display:grid;gap:clamp(56px,8vw,104px)}
@@ -394,3 +406,24 @@ html:has(dialog[open]){overflow:hidden}
 .cap .chips{margin-top:12px}
 .proj-foot .chips{margin-top:18px}
 .status .chip{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+
+/* ---------- press feedback: respond on pointer-down, not on release ---------- */
+.btn:active,.toggle:active,.tab:active{transform:scale(.97);transition-duration:.1s}
+.icon-btn:active{transform:scale(.92);transition-duration:.1s}
+.tile:active .tile-img{transform:scale(.97);transition-duration:.1s}
+@media (pointer:coarse){.tab,.toggle{min-height:44px}}
+
+/* ---------- system settings: reduced transparency, increased contrast ---------- */
+@media (prefers-reduced-transparency: reduce){
+  .bar[data-over="page"]{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+  .bar::after{display:none}
+  .ig::backdrop{background:rgb(6 18 13 / .92);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .count,.ig-count{background:rgb(0 0 0 / .82);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast: more){
+  .bar[data-over="page"]{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 0 var(--ink)}
+  .bar::after{display:none}
+  .nav a{opacity:1}
+  .ig::backdrop{background:rgb(0 0 0 / .92)}
+  .count,.ig-count{background:#000}
+}
